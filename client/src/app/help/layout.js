@@ -1,4 +1,4 @@
-import { pageMetadata } from "../../lib/site";
+import { pageMetadata, jsonLd } from "../../lib/site";
 import { FAQ_GROUPS } from "./faqs";
 
 export const metadata = pageMetadata({
@@ -22,7 +22,7 @@ const faqSchema = {
 export default function Layout({ children }) {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }} />
       {children}
     </>
   );

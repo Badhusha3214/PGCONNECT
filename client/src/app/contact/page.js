@@ -6,8 +6,8 @@ import Footer from "../components/Footer";
 import PageHero from "../components/PageHero";
 
 export const metadata = pageMetadata({
-  title: "Contact Us",
-  description: "Get in touch with the PGCON team for help with bookings, listings, payments or partnerships.",
+  absoluteTitle: "Contact PGCON – PG & Hostel Help in Kerala",
+  description: "Contact the PGCON team in Kochi for help finding a PG, booking a bed, listing your property, payments or partnerships. Email or call Mon–Sat.",
   path: "/contact",
 });
 

@@ -1,0 +1,19 @@
+version: 1
+scan:
+  max_file_size_bytes: 1048576
+  follow_symlinks: false
+  # Bare names match at any depth (client/node_modules, client/.next, ...).
+  exclusions:
+    - .git
+    - node_modules
+    - .next
+    - dist
+    - build
+    - out
+    - coverage
+    - .wrangler
+    - .claude
+    - "*.min.js"
+    - "*.map"
+policy:
+  fail_on: [critical, high]

@@ -1,5 +1,6 @@
 import { SITE_URL } from "../lib/site";
 import { CITIES, cityPath } from "../lib/cities";
+import { CAMPUSES, CAMPUS_MIN_LISTINGS, campusPath } from "../lib/campuses";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8787";
 const PAGE_SIZE = 100; // backend max page size
@@ -40,6 +41,16 @@ export default async function sitemap() {
     priority: 0.9,
   }));
 
+  // Campus pages are noindex until their city has enough live PGs, so they
+  // only join the sitemap once they're indexable.
+  const perCity = {};
+  for (const p of properties) if (p?.city) perCity[p.city] = (perCity[p.city] || 0) + 1;
+  const campusRoutes = CAMPUSES.filter((c) => (perCity[c.city] || 0) >= CAMPUS_MIN_LISTINGS).map((c) => ({
+    url: `${SITE_URL}${campusPath(c)}`,
+    changeFrequency: "daily",
+    priority: 0.8,
+  }));
+
   const propertyRoutes = properties
     .filter((item) => item?.id)
     .map((item) => ({
@@ -47,5 +58,5 @@ export default async function sitemap() {
       ...(item.updated_at ? { lastModified: new Date(item.updated_at) } : {}),
     }));
 
-  return [...staticRoutes, ...cityRoutes, ...propertyRoutes];
+  return [...staticRoutes, ...cityRoutes, ...campusRoutes, ...propertyRoutes];
 }

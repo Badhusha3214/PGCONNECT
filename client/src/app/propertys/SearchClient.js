@@ -17,6 +17,22 @@ const AMENITY_ICONS = {
   security: <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
 };
 
+// Owners spell towns differently ("Changanassery" / "Changanacherry"). Searching
+// compares these keys so every spelling finds the same PGs. Keep in step with
+// CITY_ALIASES in backend/src/lib/city.ts.
+const TOWN_SPELLINGS = [
+  [/changana(ss|ch)er+[iy]/g, "changanacherry"],
+  [/che?th?ipuzha/g, "chethipuzha"],
+  [/\bpalai\b/g, "pala"],
+  [/\btrivandrum\b/g, "thiruvananthapuram"],
+  [/\b(cochin|ernakulam)\b/g, "kochi"],
+  [/\bcalicut\b/g, "kozhikode"],
+  [/\btrichur\b/g, "thrissur"],
+  [/\balleppey\b/g, "alappuzha"],
+];
+const townKey = (text) =>
+  TOWN_SPELLINGS.reduce((s, [re, to]) => s.replace(re, to), String(text ?? "").toLowerCase());
+
 const SORT_OPTIONS = ["Price: Low to High", "Price: High to Low", "Rating", "Distance", "Newest"];
 const ITEMS_PER_PAGE = 8;
 
@@ -48,7 +64,8 @@ const getAmenityIconKey = (amenity) => {
 };
 
 const getInitialBudget = (priceLabel) => {
-  if (priceLabel === "Under ₹10k") return [5000, 9999];
+  if (priceLabel === "Under ₹6k") return [0, 5999];
+  if (priceLabel === "Under ₹10k") return [0, 9999];
   if (priceLabel === "₹10k–₹20k") return [10000, 20000];
   if (priceLabel === "Above ₹20k") return [20001, 50000];
   return [5000, 25000];
@@ -230,18 +247,21 @@ function SearchResultsContent() {
       // Chip labels ("Meals") and stored values ("meals", "Food") differ in
       // wording/case, so compare their normalized keys.
       if (amenities.length > 0 && !amenities.every((a) => p.amenityIcons.includes(getAmenityIconKey(a)))) return false;
-      if (moveIn && p.availableBeds <= 0) return false;
+      // Full PGs stay listed (marked "Full right now", sorted last): a bed may
+      // free up by the move-in date, and hiding them made PGs look missing.
       if (bedsNeeded > 1 && p.availableBeds < bedsNeeded) return false;
-      const searchValue = search.toLowerCase();
+      const searchValue = townKey(search.trim());
       if (searchValue
-        && !p.name.toLowerCase().includes(searchValue)
-        && !p.location.toLowerCase().includes(searchValue)
-        && !p.city.toLowerCase().includes(searchValue)
-        && !p.state.toLowerCase().includes(searchValue)
+        && !townKey(p.name).includes(searchValue)
+        && !townKey(p.location).includes(searchValue)
+        && !townKey(p.city).includes(searchValue)
+        && !townKey(p.state).includes(searchValue)
       ) return false;
       return true;
     })
     .sort((a, b) => {
+      const full = (a.availableBeds <= 0) - (b.availableBeds <= 0);
+      if (full) return full;
       if (sort === "Price: Low to High") return a.price - b.price;
       if (sort === "Price: High to Low") return b.price - a.price;
       if (sort === "Rating") return (b.rating || 0) - (a.rating || 0);

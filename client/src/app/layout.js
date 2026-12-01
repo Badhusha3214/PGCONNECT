@@ -1,4 +1,5 @@
 import { Bricolage_Grotesque, Figtree, Manjari, JetBrains_Mono } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import PwaInstall from "./components/PwaInstall";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "../lib/site";
@@ -14,10 +15,12 @@ const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["lati
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "PGCON | Verified PGs and Co-living Spaces",
-    template: "%s | PGCON",
+    // Always "PGCON Kerala", never bare "PGCON": the bare name is shared with
+    // PostgreSQL's PGCon conference, so the brand is anchored to its context.
+    default: "PGCON – Verified PG & Hostel Marketplace in Kerala",
+    template: "%s | PGCON Kerala",
   },
-  description: "Find verified PGs and co-living spaces with transparent pricing, room availability, amenities, and manager details.",
+  description: "PGCON is Kerala's marketplace for verified PGs, hostels and co-living, with transparent rent, live bed availability and online booking.",
   robots: {
     index: true,
     follow: true,
@@ -33,14 +36,14 @@ export const metadata = {
     type: "website",
     locale: "en_IN",
     siteName: "PGCON",
-    title: "PGCON | Verified PGs and Co-living Spaces",
-    description: "Compare verified PG listings, amenities, pricing, and availability in one place.",
+    title: "PGCON – Verified PG & Hostel Marketplace in Kerala",
+    description: "Compare verified PGs and hostels across Kerala: rent, amenities and live bed availability in one place.",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PGCON | Verified PGs and Co-living Spaces",
-    description: "Compare verified PG listings, amenities, pricing, and availability in one place.",
+    title: "PGCON – Verified PG & Hostel Marketplace in Kerala",
+    description: "Compare verified PGs and hostels across Kerala: rent, amenities and live bed availability in one place.",
     images: [DEFAULT_OG_IMAGE.url],
   },
   category: "real-estate",
@@ -90,6 +93,9 @@ export default function RootLayout({ children }) {
         {children}
         <PwaInstall />
       </body>
+      {/* Google Analytics 4. Loads only when NEXT_PUBLIC_GA_ID (G-XXXXXXXXXX)
+          is set, so local dev stays untracked unless you opt in. */}
+      {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
     </html>
   );
 }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { pageMetadata, SITE_URL, SITE_NAME } from "../../lib/site";
+import { pageMetadata, SITE_URL, SITE_NAME, jsonLd } from "../../lib/site";
 import { CITIES, cityPath } from "../../lib/cities";
 import { CONTACT_EMAIL, COMPANY_NAME, SOCIAL_PROFILES } from "../../lib/contact";
 import Navbar from "../components/Navbar";
@@ -43,7 +43,7 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--pg-bg)] text-[var(--pg-text)]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <Navbar />
       <main id="main-content" className="flex-1">
         <PageHero

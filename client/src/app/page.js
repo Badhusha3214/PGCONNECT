@@ -1,12 +1,12 @@
 import HomeClient from "./HomeClient";
-import { pageMetadata, SITE_URL, SITE_NAME } from "../lib/site";
+import { pageMetadata, SITE_URL, SITE_NAME, jsonLd } from "../lib/site";
 import { CITIES, cityPath } from "../lib/cities";
 import { CONTACT_EMAIL, CONTACT_PHONES, COMPANY_NAME, SOCIAL_PROFILES } from "../lib/contact";
 import { apiGet } from "../lib/serverApi";
 import { INTRO_SEEN_SCRIPT } from "./home/IntroLoader";
 
 export const metadata = pageMetadata({
-  absoluteTitle: "Verified PGs & Hostels in Kerala | PGCON",
+  absoluteTitle: "PGCON – Verified PG & Hostel Marketplace in Kerala",
   description: "Verified PGs, hostels and co-living in Kochi, Thiruvananthapuram, Kozhikode, Thrissur and across Kerala. Compare rent, amenities and live bed availability.",
   path: "/",
 });
@@ -17,7 +17,7 @@ const siteSchema = [
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
-    alternateName: "PGCON Kerala",
+    alternateName: ["PGCON Kerala", "pgcon.in"],
     url: SITE_URL,
     logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512x512.png`, width: 512, height: 512 },
     description:
@@ -67,7 +67,7 @@ export default async function Home() {
     <>
       {/* Before first paint: skip the intro loader after the first visit this session. */}
       <script dangerouslySetInnerHTML={{ __html: INTRO_SEEN_SCRIPT }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(siteSchema) }} />
       <HomeClient
         initialProperties={listing?.properties ?? []}
         stats={statsRes?.stats ?? null}

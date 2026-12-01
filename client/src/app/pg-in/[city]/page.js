@@ -4,8 +4,9 @@ import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import PageHero from "../../components/PageHero";
 import { apiGet } from "../../../lib/serverApi";
-import { pageMetadata, SITE_URL } from "../../../lib/site";
+import { pageMetadata, SITE_URL, jsonLd } from "../../../lib/site";
 import { CITIES, cityBySlug, cityPath } from "../../../lib/cities";
+import { campusesInCity, campusPath } from "../../../lib/campuses";
 
 // One landing page per city ("PG in Kochi", "hostel in Trivandrum"…), rendered
 // on the server so search engines get the full content, and refreshed every
@@ -39,8 +40,15 @@ export async function generateMetadata({ params }) {
   const { minPrice, total } = await getCityListings(city);
   const priceBit = minPrice ? ` from ${formatCurrency(minPrice)}/month` : "";
   const alsoKnown = city.alt[0] ? ` (${city.alt[0]})` : "";
+  // Longest title that fits ~65 chars; the brand always carries "Kerala".
+  const candidates = [
+    `PG in ${city.name}${alsoKnown}: Verified PGs & Hostels${priceBit} | PGCON Kerala`,
+    `PG in ${city.name}${alsoKnown}: Verified PGs & Hostels | PGCON Kerala`,
+    `PGs & Hostels in ${city.name}${alsoKnown} | PGCON Kerala`,
+    `PGs & Hostels in ${city.name} | PGCON Kerala`,
+  ];
   return pageMetadata({
-    absoluteTitle: `PG in ${city.name}${alsoKnown} — Verified PGs & Hostels${priceBit} | PGCON`,
+    absoluteTitle: candidates.find((t) => t.length <= 65) || candidates[candidates.length - 1],
     description:
       `${total > 0 ? `${total} verified` : "Verified"} PGs and hostels in ${city.name}${altNames(city)} near ` +
       `${city.areas.slice(0, 3).join(", ")}. Boys, girls & co-ed rooms with live bed availability and transparent rent.`,
@@ -115,7 +123,7 @@ export default async function CityPage({ params }) {
 
   return (
     <div className="min-h-screen bg-[var(--pg-bg)] text-[var(--pg-text)]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <Navbar />
 
       <main id="main-content">
@@ -203,6 +211,15 @@ export default async function CityPage({ params }) {
             <ul className="m-0 pl-5 flex flex-col gap-1.5 text-[var(--pg-text-secondary)]">
               {city.near.map((n) => <li key={n}>PG near {n}</li>)}
             </ul>
+            {campusesInCity(city.name).length > 0 && (
+              <ul className="list-none m-0 p-0 mt-5 flex flex-wrap gap-2">
+                {campusesInCity(city.name).map((c) => (
+                  <li key={c.slug}>
+                    <Link href={campusPath(c)} className="inline-flex items-center min-h-11 px-4 rounded-full bg-[var(--pg-bg)] font-semibold no-underline text-[var(--pg-ink)]">PGs near {c.short}</Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </section>
 

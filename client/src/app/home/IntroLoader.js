@@ -43,8 +43,8 @@ export default function IntroLoader() {
           <circle className="ld-halo" cx="208" cy="47" r="22" fill="none" stroke="#FFC447" strokeWidth="2" />
         </svg>
         <div className="ld-msgs display font-bold tracking-[-0.02em]" style={{ fontSize: "clamp(20px, 3vw, 28px)" }}>
-          <span className="ld-m1">Drawing the floor plan…</span>
-          <span className="ld-m2">Checking which beds are free…</span>
+          <span className="ld-m1">PGs near your college</span>
+          <span className="ld-m2">Real rent, free beds</span>
           <span className="ld-m3">Find your PG.</span>
         </div>
         <div className="flex items-center gap-3.5">

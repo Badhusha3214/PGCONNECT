@@ -4,6 +4,7 @@ import { getSupabase } from '../lib/supabase'
 import { authMiddleware, requireRole } from '../middleware/auth'
 import { uploadToR2, deleteFromR2 } from '../lib/r2'
 import { normalizeCity, cityVariants } from '../lib/city'
+import { tidyListingText } from '../lib/text'
 import { orSafe } from '../lib/postgrest'
 import { nowIso } from '../lib/listing'
 import type { Env } from '../types'
@@ -188,7 +189,12 @@ propertiesRouter.get('/', publicCache, async (c) => {
   if (maxPrice && Number.isFinite(Number(maxPrice))) query = query.lte('starting_price', Number(maxPrice))
   if (roomType) query = query.eq('room_filter.type', roomType)
   const term = search ? orSafe(search) : ''
-  if (term) query = query.or(`name.ilike.%${term}%,city.ilike.%${term}%,state.ilike.%${term}%,address.ilike.%${term}%`)
+  if (term) {
+    // A town name in the search box also matches its other spellings.
+    const towns = cityVariants(search).map(orSafe).filter((v) => v && v.toLowerCase() !== term.toLowerCase())
+    const fields = [`name.ilike.%${term}%`, `city.ilike.%${term}%`, `state.ilike.%${term}%`, `address.ilike.%${term}%`, ...towns.map((v) => `city.ilike.%${v}%`)]
+    query = query.or(fields.join(','))
+  }
 
   const sortMap: Record<string, { column: string; ascending: boolean }> = {
     price_asc: { column: 'starting_price', ascending: true },
@@ -410,12 +416,12 @@ const createListing = async (c: Ctx, ownerId: string, input: ListingInput, agent
     .insert({
       owner_id: ownerId,
       agent_id: resolvedAgentId,
-      name: body.name,
+      name: tidyListingText(body.name),
       tagline: body.tagline,
       address: body.address,
       city: normalizeCity(body.city),
       state: body.state,
-      landmark: body.landmark,
+      landmark: body.landmark ? tidyListingText(body.landmark) : body.landmark,
       lat: body.lat,
       lng: body.lng,
       gender: body.gender ?? 'Co-ed',
@@ -658,6 +664,8 @@ propertiesRouter.patch('/:id', authMiddleware, async (c) => {
     return c.json({ success: false, message: 'Amenities must be a list' }, 400)
   }
   if (typeof updates.city === 'string') updates.city = normalizeCity(updates.city)
+  if (typeof updates.name === 'string') updates.name = tidyListingText(updates.name)
+  if (typeof updates.landmark === 'string') updates.landmark = tidyListingText(updates.landmark)
 
   // Rooms are checked up front — including against beds booked through PGCON —
   // so a bad room can't leave the listing half-saved.

@@ -1,0 +1,133 @@
+// Campus landing pages (/pg-near/<slug>) for "PG near CUSAT"-style searches.
+// `city` must match a CITIES name (lib/cities.js). lat/lng are approximate and
+// only used to sort a city's PGs by distance — never shown as a distance.
+// A page is indexable only once its city has CAMPUS_MIN_LISTINGS live PGs, so
+// search engines never see an empty "PG near X" page.
+export const CAMPUS_MIN_LISTINGS = 3;
+
+export const CAMPUSES = [
+  {
+    slug: "cusat",
+    name: "Cochin University of Science and Technology (CUSAT)",
+    short: "CUSAT",
+    city: "Kochi",
+    area: "Kalamassery",
+    lat: 10.0434, lng: 76.3241,
+    blurb: "CUSAT's main campus is in Kalamassery, on the Aluva side of Kochi. Most students rent within walking or short-auto distance of the campus, and the Kochi Metro makes Edappally and the city centre easy to reach.",
+    areas: ["South Kalamassery", "HMT Colony", "Pathadipalam", "Thrikkakara", "Edappally"],
+  },
+  {
+    slug: "infopark-kakkanad",
+    name: "Infopark, Kakkanad",
+    short: "Infopark",
+    city: "Kochi",
+    area: "Kakkanad",
+    lat: 10.0115, lng: 76.3637,
+    blurb: "Infopark in Kakkanad is Kochi's largest IT park, so PGs here are mostly for working professionals who want a short commute and shift-friendly food timings.",
+    areas: ["Kakkanad", "Thrikkakara", "Vazhakkala", "Palarivattom", "Edachira"],
+  },
+  {
+    slug: "model-engineering-college",
+    name: "Model Engineering College, Thrikkakara",
+    short: "Model Engineering College",
+    city: "Kochi",
+    area: "Thrikkakara",
+    lat: 10.0285, lng: 76.3283,
+    blurb: "Model Engineering College sits in Thrikkakara, between Kalamassery and Kakkanad, so students often share PGs with CUSAT and Infopark residents.",
+    areas: ["Thrikkakara", "Kakkanad", "Kalamassery", "Edappally"],
+  },
+  {
+    slug: "amrita-hospital-kochi",
+    name: "Amrita Institute of Medical Sciences, Edappally",
+    short: "Amrita Hospital",
+    city: "Kochi",
+    area: "Edappally",
+    lat: 10.0330, lng: 76.2930,
+    blurb: "Amrita's medical campus at Edappally draws medical, nursing and allied-health students as well as hospital staff, many of whom need PGs that suit rotating shifts.",
+    areas: ["Edappally", "Elamakkara", "Palarivattom", "Kaloor"],
+  },
+  {
+    slug: "technopark",
+    name: "Technopark, Kazhakkoottam",
+    short: "Technopark",
+    city: "Thiruvananthapuram",
+    area: "Kazhakkoottam",
+    lat: 8.5580, lng: 76.8805,
+    blurb: "Technopark in Kazhakkoottam is one of India's largest IT parks. PGs around it fill quickly with IT professionals, so availability changes week to week.",
+    areas: ["Kazhakkoottam", "Kulathoor", "Sreekaryam", "Kariavattom"],
+  },
+  {
+    slug: "cet-trivandrum",
+    name: "College of Engineering Trivandrum (CET)",
+    short: "CET",
+    city: "Thiruvananthapuram",
+    area: "Sreekaryam",
+    lat: 8.5466, lng: 76.9063,
+    blurb: "CET's campus is in Sreekaryam, about halfway between the city and Technopark, so students can pick PGs on either side.",
+    areas: ["Sreekaryam", "Ulloor", "Pongumoodu", "Chavadimukku"],
+  },
+  {
+    slug: "medical-college-trivandrum",
+    name: "Government Medical College, Thiruvananthapuram",
+    short: "Medical College Trivandrum",
+    city: "Thiruvananthapuram",
+    area: "Medical College",
+    lat: 8.5232, lng: 76.9268,
+    blurb: "The Government Medical College area is busy with medical, dental and nursing students, plus families staying near the hospitals.",
+    areas: ["Medical College", "Ulloor", "Kumarapuram", "Pattom"],
+  },
+  {
+    slug: "university-of-kerala-kariavattom",
+    name: "University of Kerala, Kariavattom",
+    short: "Kerala University (Kariavattom)",
+    city: "Thiruvananthapuram",
+    area: "Kariavattom",
+    lat: 8.5647, lng: 76.8862,
+    blurb: "The University of Kerala's Kariavattom campus is right next to Technopark, so research students and IT staff often look at the same PGs.",
+    areas: ["Kariavattom", "Kazhakkoottam", "Sreekaryam"],
+  },
+  {
+    slug: "nit-calicut",
+    name: "NIT Calicut, Chathamangalam",
+    short: "NIT Calicut",
+    city: "Kozhikode",
+    area: "Chathamangalam",
+    lat: 11.3216, lng: 75.9338,
+    blurb: "NIT Calicut is in Chathamangalam, about 20 km from Kozhikode town. Students who don't get hostel rooms usually rent in Chathamangalam, Kattangal or Mukkam.",
+    areas: ["Chathamangalam", "Kattangal", "Mukkam", "Kunnamangalam"],
+  },
+  {
+    slug: "iim-kozhikode",
+    name: "IIM Kozhikode, Kunnamangalam",
+    short: "IIM Kozhikode",
+    city: "Kozhikode",
+    area: "Kunnamangalam",
+    lat: 11.2950, lng: 75.8710,
+    blurb: "IIM Kozhikode's campus is at Kunnamangalam, on the way from Kozhikode town to NIT Calicut. Most PGs nearby are in Kunnamangalam itself.",
+    areas: ["Kunnamangalam", "Chathamangalam", "Medical College"],
+  },
+  {
+    slug: "medical-college-kozhikode",
+    name: "Government Medical College, Kozhikode",
+    short: "Medical College Kozhikode",
+    city: "Kozhikode",
+    area: "Medical College",
+    lat: 11.2700, lng: 75.8370,
+    blurb: "The Government Medical College area in Kozhikode is one of north Kerala's biggest student neighbourhoods, with medical, nursing and pharmacy students.",
+    areas: ["Medical College", "Chevayur", "Mayanad", "Kovoor"],
+  },
+  {
+    slug: "university-of-calicut",
+    name: "University of Calicut, Thenhipalam",
+    short: "Calicut University",
+    city: "Malappuram",
+    area: "Thenhipalam",
+    lat: 11.1340, lng: 75.8930,
+    blurb: "The University of Calicut's main campus is at Thenhipalam in Malappuram district, between Kozhikode and Malappuram towns.",
+    areas: ["Thenhipalam", "Chelembra", "Kakkanchery"],
+  },
+];
+
+export const campusBySlug = (slug) => CAMPUSES.find((c) => c.slug === slug) || null;
+export const campusPath = (campus) => `/pg-near/${campus.slug}`;
+export const campusesInCity = (cityName) => CAMPUSES.filter((c) => c.city === cityName);

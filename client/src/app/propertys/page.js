@@ -3,7 +3,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import SearchResults from "./SearchClient";
 import { apiGet } from "../../lib/serverApi";
-import { SITE_URL } from "../../lib/site";
+import { SITE_URL, jsonLd } from "../../lib/site";
 import { CITIES, cityPath } from "../../lib/cities";
 
 // The interactive search is client-only (it reads the URL's filters), so this
@@ -99,7 +99,7 @@ export default async function PropertysPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema ? [schema, listSchema] : schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(listSchema ? [schema, listSchema] : schema) }} />
       <SearchResults fallback={<CrawlableListing properties={properties} total={total} />} />
     </>
   );

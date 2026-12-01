@@ -21,7 +21,7 @@ const Word = ({ i, children, style }) => (
 );
 
 const TRUST = [
-  { label: "Every PG visited in person", d: <><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></> },
+  { label: "Every PG checked before it goes live", d: <><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></> },
   { label: "Bed deposits via Razorpay", d: <><rect x="3" y="6" width="18" height="13" rx="3" /><path d="M3 10h18" /></> },
   { label: "Reviews from real residents", d: <path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" /> },
 ];
@@ -60,11 +60,11 @@ export default function Hero({ cities }) {
           {/* The words are real text (no aria-hidden/aria-label), so search
               engines, SEO checkers and screen readers all read the same heading. */}
           <h1 className="display m-0 font-extrabold" style={{ fontSize: "clamp(50px, 6vw, 96px)", lineHeight: 0.95, letterSpacing: "-0.045em" }}>
-            <Word i={2}>Find</Word> <Word i={3}>your</Word> <Word i={4}>perfect</Word> <Word i={5}>PG</Word>{" "}
+            <Word i={2}>Find</Word> <Word i={3}>a</Word> <Word i={4}>good</Word> <Word i={5}>PG</Word>{" "}
             <br />
             <Word i={6}>near</Word> <Word i={6}>your</Word>{" "}
             <span className="relative inline-block">
-              <Word i={7} style={{ color: "var(--pg-terracotta)" }}>campus.</Word>
+              <Word i={7} style={{ color: "var(--pg-terracotta)" }}>college.</Word>
               <svg className="uline absolute left-0 w-full overflow-visible" aria-hidden="true" viewBox="0 0 300 24" preserveAspectRatio="none" style={{ bottom: "-0.06em", height: "0.2em" }}>
                 <path pathLength="1" d="M4 16 C 70 4, 150 4, 296 12" fill="none" stroke="#C99A2E" strokeWidth="6" strokeLinecap="round" />
               </svg>
@@ -73,7 +73,7 @@ export default function Hero({ cities }) {
 
           {/* Echoes the heading's words and names the brand, so the H1 matches the page copy. */}
           <p className="hin i6 m-0 text-xl text-[var(--pg-text-secondary)] max-w-[520px]" style={{ lineHeight: 1.55, textWrap: "pretty" }}>
-            PGCON helps you find the perfect PG near your campus — Kerala&apos;s trusted PG marketplace for students, with verified listings, real bed availability and transparent pricing.
+            PGCON lists PGs and hostels near colleges in Kerala. Each one is checked by our team, and shows the real rent and which beds are free today.
           </p>
 
           <form id="search" onSubmit={onSearch} className="hin i7 bg-white rounded-[28px] p-2.5 flex flex-col gap-2" aria-label="Search PGs" style={{ boxShadow: "0 30px 70px -30px rgba(16,35,31,.35), 0 1px 0 rgba(16,35,31,.06)" }}>
@@ -143,24 +143,23 @@ export default function Hero({ cities }) {
             <FloorPlan />
             <div className="hin i9 absolute top-6 left-6 flex items-center gap-2.5 rounded-full py-2 pl-2.5 pr-4 text-[13px] font-semibold" style={{ background: "rgba(16,35,31,.72)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)", color: "#F5F3EE", border: "1px solid rgba(255,255,255,.14)" }}>
               <span className="w-[22px] h-[22px] rounded-full grid place-items-center text-xs font-extrabold" style={{ background: "#FFC447", color: "#3A2600" }}>3</span>
-              beds free · Floor 2, Meenachil House
+              beds free · Example floor plan
             </div>
           </div>
 
           <div className="hin i10 absolute bg-white rounded-3xl p-[18px] flex flex-col gap-3" style={{ right: -8, bottom: -36, width: "min(300px, 82%)", boxShadow: "0 30px 60px -20px rgba(16,35,31,.45)" }}>
             <div className="flex justify-between items-start gap-3">
               <div className="flex flex-col gap-[3px]">
-                <span className="mono text-xs tracking-[.06em]" style={{ color: "#B4461F" }}>BED 2B · ROOM 2</span>
+                <span className="mono text-xs tracking-[.06em]" style={{ color: "#B4461F" }}>EXAMPLE · BED 2B</span>
                 <span className="display text-xl font-bold tracking-[-0.02em]">Window side, double</span>
               </div>
               <span className="text-xs font-bold px-2.5 py-[5px] rounded-full whitespace-nowrap" style={{ background: "#E9F5EE", color: "#1F6B4A" }}>Free now</span>
             </div>
             <div className="flex items-baseline justify-between gap-3">
               <span><span className="display text-[26px] font-extrabold">₹6,500</span><span className="text-sm" style={{ color: "#5B6762" }}> / month</span></span>
-              <span className="text-[13px] text-[var(--pg-text-secondary)]">6 min to campus</span>
             </div>
             <Link href="/propertys" className="text-center rounded-[14px] p-[13px] font-bold text-[15px] text-white no-underline" style={{ background: "#10231F" }}>
-              Hold this bed
+              See real beds near you
             </Link>
           </div>
         </div>

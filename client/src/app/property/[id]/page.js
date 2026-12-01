@@ -2,7 +2,7 @@ import { roomLabel } from "../../../lib/listing";
 import Link from "next/link";
 import { cityHref, cityByName, cityPath } from "../../../lib/cities";
 import { notFound } from "next/navigation";
-import { SITE_URL } from "../../../lib/site";
+import { SITE_URL, jsonLd } from "../../../lib/site";
 import { cache } from "react";
 import InquiryForm from "./InquiryForm";
 import BookingForm from "./BookingForm";
@@ -93,6 +93,12 @@ const getPropertyReviews = cache(async (id) => {
 });
 
 const GENDER_LABEL = { Boys: "Boys PG", Girls: "Girls PG", "Co-ed": "Co-ed PG" };
+
+// Live = approved and listing fee paid — the same rule search uses. A PG that
+// isn't live keeps its URL (no 404 churn) but is noindex, follow, and points
+// visitors to verified PGs in the same city.
+const isLive = (property) =>
+  property?.status === "verified" && Boolean(property?.listing_paid_until) && new Date(property.listing_paid_until).getTime() > Date.now();
 
 // ~150-160 chars: who it's for, where, room types, highlights, price, live availability.
 const AMENITY_LABEL = { wifi: "WiFi", ac: "AC", tv: "TV", cctv: "CCTV" };
@@ -226,6 +232,7 @@ export async function generateMetadata({ params, searchParams }) {
     alternates: {
       canonical,
     },
+    ...(isLive(property) ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type: "website",
       url: canonical,
@@ -292,8 +299,9 @@ export default async function PropertyDetailPage({ params, searchParams }) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: `PGs in ${property.city || "Kerala"}`, item: `${SITE_URL}${citySearchHref}` },
-      { "@type": "ListItem", position: 3, name: property.name },
+      { "@type": "ListItem", position: 2, name: "PGs in Kerala", item: `${SITE_URL}/propertys` },
+      ...(property.city ? [{ "@type": "ListItem", position: 3, name: `PGs in ${property.city}`, item: `${SITE_URL}${citySearchHref}` }] : []),
+      { "@type": "ListItem", position: property.city ? 4 : 3, name: property.name },
     ],
   };
   // Server-rendered links to neighbouring listings, so every property is reachable by crawling.
@@ -304,22 +312,39 @@ export default async function PropertyDetailPage({ params, searchParams }) {
     : [];
 
   const freeBeds = Number(property.available_beds ?? 0);
+  const live = isLive(property);
   const genderLabel = GENDER_LABEL[property.gender] || "PG";
   const card = "bg-white rounded-[30px] p-7";
   const h2 = "display m-0 text-[28px] font-bold tracking-[-0.03em]";
 
   return (
     <div className="min-h-screen bg-[var(--pg-bg)] text-[var(--pg-text)]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([schema, breadcrumbSchema]) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([schema, breadcrumbSchema]) }} />
 
       <Navbar />
 
       {preview && <PreviewBanner property={property} />}
+      {!preview && (!live || freeBeds === 0) && (
+        <div role="status" className="border-b" style={{ background: "#FFF4D6", borderColor: "#F2D48A" }}>
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <p className="m-0 text-sm" style={{ color: "#5A3E00" }}>
+              {live
+                ? <><strong>Fully booked right now.</strong> Similar PGs in {property.city || "Kerala"} may have beds free.</>
+                : <><strong>Not taking bookings right now.</strong> This PG isn&apos;t listed on PGCON at the moment.</>}
+            </p>
+            <Link href={nearby.length ? "#nearby-heading" : citySearchHref} className="shrink-0 text-sm font-bold no-underline rounded-full px-4 py-2 text-white" style={{ background: "var(--pg-ink)" }}>
+              View similar PGs nearby
+            </Link>
+          </div>
+        </div>
+      )}
 
       <main id="main-content" className="mx-auto max-w-[1280px] px-4 sm:px-6 pt-8 pb-24">
         <nav aria-label="Breadcrumb" className="mb-6">
           <ol className="mono flex flex-wrap items-center gap-2 text-[12px] tracking-[.08em] uppercase text-[var(--pg-text-tertiary)] list-none m-0 p-0">
             <li><Link href="/" className="text-[var(--pg-text-tertiary)] no-underline hover:text-[var(--pg-terracotta)]">Home</Link></li>
+            <li aria-hidden="true">/</li>
+            <li><Link href="/propertys" className="text-[var(--pg-text-tertiary)] no-underline hover:text-[var(--pg-terracotta)]">Kerala</Link></li>
             <li aria-hidden="true">/</li>
             <li><Link href={citySearchHref} className="text-[var(--pg-text-tertiary)] no-underline hover:text-[var(--pg-terracotta)]">PGs in {property.city || "Kerala"}</Link></li>
             <li aria-hidden="true">/</li>

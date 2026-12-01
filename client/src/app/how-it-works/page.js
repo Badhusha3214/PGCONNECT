@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 import PageHero from "../components/PageHero";
 
 const STUDENT_STEPS = [
-  { title: "Search with intent", desc: "Filter by budget, gender, room type and city to find PGs that match what you actually need." },
+  { title: "Search near your college", desc: "Filter by budget, boys, girls or co-ed, room type and town." },
   { title: "Inquire or save", desc: "Message an owner straight from a listing, or save it to your wishlist to compare later." },
   { title: "Move in with confidence", desc: "Every listing is verified by our team before it goes live, so you know what to expect." },
 ];
@@ -40,7 +40,7 @@ export default function HowItWorksPage() {
     <div className="min-h-screen flex flex-col bg-[var(--pg-bg)] text-[var(--pg-text)]">
       <Navbar />
       <main id="main-content" className="flex-1">
-        <PageHero eyebrow="How it works" title="Three steps to your" accent="new university life." intro="A transparent marketplace for verified PG accommodation in Kerala — for students, parents and owners." />
+        <PageHero eyebrow="How it works" title="How PGCON" accent="works." intro="How students find a PG on PGCON, how owners list one, and what our team checks in between." />
 
         <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pb-24 flex flex-col gap-10">
           <div className="flex flex-wrap justify-between items-end gap-6">

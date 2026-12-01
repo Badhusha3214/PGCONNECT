@@ -25,6 +25,13 @@ const SECTIONS = [
     body: [
       "Essential cookies: required for core functionality like authentication — these can't be turned off if you want to use the platform.",
       "Functional cookies: remember preferences like your last search filters, to save you time on return visits.",
+      "Analytics cookies: we use Google Analytics (cookies named _ga and _ga_*) to count visits and see which pages people use, so we can improve the site. These record things like pages viewed, the device and browser you use and your approximate location (city level). They don't tell us who you are, and we don't use them for advertising.",
+    ],
+  },
+  {
+    heading: "Google Analytics",
+    body: [
+      "Google processes this data on our behalf under its own privacy policy (policies.google.com/privacy). You can opt out of Google Analytics on every site by installing Google's opt-out browser add-on (tools.google.com/dlpage/gaoptout), or by blocking or deleting cookies in your browser. Blocking analytics cookies doesn't affect how PGCON works for you.",
     ],
   },
   {
@@ -48,5 +55,5 @@ const SECTIONS = [
 ];
 
 export default function CookiePolicyPage() {
-  return <LegalPage title="Cookie Policy" updated="July 2026" sections={SECTIONS} />;
+  return <LegalPage title="Cookie Policy" updated="December 2026" sections={SECTIONS} />;
 }

@@ -11,10 +11,10 @@ export const SITE_NAME = "PGCON";
 export const DEFAULT_OG_IMAGE = { url: "/og", width: 1200, height: 630, alt: "PGCON — verified PGs and hostels in Kerala" };
 
 // Builds title/description/canonical/Open Graph/Twitter together so they never
-// drift apart. `title` is run through the root "%s | PGCON" template unless
-// `absoluteTitle` is set.
+// drift apart. `title` is run through the root "%s | PGCON Kerala" template
+// unless `absoluteTitle` is set.
 export function pageMetadata({ title, absoluteTitle, description, path, images, noindex = false }) {
-  const fullTitle = absoluteTitle || `${title} | ${SITE_NAME}`;
+  const fullTitle = absoluteTitle || `${title} | ${SITE_NAME} Kerala`;
   const ogImages = images?.length ? images : [DEFAULT_OG_IMAGE];
 
   return {
@@ -39,6 +39,11 @@ export function pageMetadata({ title, absoluteTitle, description, path, images, 
     },
   };
 }
+
+// Serialises schema.org data for a <script type="application/ld+json"> tag.
+// JSON.stringify leaves "<" alone, so an owner-written name containing
+// "</script>" would close the tag and inject markup; < is still valid JSON.
+export const jsonLd = (data) => JSON.stringify(data).replace(/</g, "\\u003c");
 
 // For logged-in / transactional pages that should never appear in search.
 export const privateMetadata = (title) => ({

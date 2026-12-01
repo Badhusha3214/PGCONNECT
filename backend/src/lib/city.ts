@@ -10,6 +10,13 @@ const CITY_ALIASES: Record<string, string> = {
   quilon: 'Kollam',
   palghat: 'Palakkad',
   cannanore: 'Kannur',
+  // Owners spell smaller towns several ways; without these a search for one
+  // spelling misses PGs saved under another.
+  changanassery: 'Changanacherry',
+  changanachery: 'Changanacherry',
+  changanasseri: 'Changanacherry',
+  chetipuzha: 'Chethipuzha',
+  palai: 'Pala',
 }
 
 export function normalizeCity(raw: unknown): string {
@@ -28,5 +35,5 @@ export function cityVariants(city: string): string[] {
   const aliases = Object.entries(CITY_ALIASES)
     .filter(([, name]) => name === canonical)
     .map(([alias]) => alias)
-  return [canonical, ...aliases]
+  return [...new Set([canonical, ...aliases])]
 }
