@@ -4,6 +4,7 @@ import { CITIES, cityPath } from "../lib/cities";
 import { CONTACT_EMAIL, CONTACT_PHONES, COMPANY_NAME, SOCIAL_PROFILES } from "../lib/contact";
 import { apiGet } from "../lib/serverApi";
 import { INTRO_SEEN_SCRIPT } from "./home/IntroLoader";
+import { SIGNED_IN_REDIRECT_SCRIPT } from "./home/signedInRedirect";
 
 export const metadata = pageMetadata({
   absoluteTitle: "PGCON – Verified PG & Hostel Marketplace in Kerala",
@@ -65,6 +66,8 @@ export default async function Home() {
 
   return (
     <>
+      {/* Before first paint: send signed-in owners/agents/admins to their panel, students to listings. */}
+      <script dangerouslySetInnerHTML={{ __html: SIGNED_IN_REDIRECT_SCRIPT }} />
       {/* Before first paint: skip the intro loader after the first visit this session. */}
       <script dangerouslySetInnerHTML={{ __html: INTRO_SEEN_SCRIPT }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(siteSchema) }} />

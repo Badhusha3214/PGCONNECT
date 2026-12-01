@@ -53,8 +53,8 @@ function SignInForm() {
       // students/owners to the page they were trying to reach before signing in.
       if (role === "admin") { router.push("/admin"); return; }
       if (nextPath) { router.push(nextPath); return; }
-      // Students come here to find and pay for a bed, so land them on their bookings.
-      if (role === "student") { router.push("/payments"); }
+      // Students come here to find a bed, so land them on the listings.
+      if (role === "student") { router.push("/propertys"); }
       else if (role === "owner") { router.push("/ownersDashboard"); }
       else if (role === "agent") { router.push("/agentDashboard"); }
       else { router.push("/"); }
